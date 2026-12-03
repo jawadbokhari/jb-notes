@@ -1,0 +1,3 @@
+# New files the auto-commit hook may add (rule O6 of agent-git-guidelines). Document folders only, never the repo root.
+content/
+Prompting/
