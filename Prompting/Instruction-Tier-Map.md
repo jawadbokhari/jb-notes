@@ -61,7 +61,7 @@ Tier 3 in the vault (subfolder files): `Expertflow/Expertflow_Strategy` 8.1 KB, 
 
 ### Conflicts
 
-1. Browser tool: `~/.agents/AGENTS.md` says the `playwright` CLI for pages that need JavaScript, clicks or a login; the `agent-browser` skill (added 2026-11-05, newer) claims the same case; `job-apply` still uses Playwright. Waiting on JB's choice.
+1. Browser tool: `~/.agents/AGENTS.md` now names the `agent-browser` skill for pages that need JavaScript, clicks or a login. `job-apply` keeps its own `playwright cli` workflow (persistent LinkedIn session), a deliberate skill-level exception.
 2. Jira order: `settings.json` `autoMode` text still says "the jira MCP server first, acli as fallback", a third version next to `AGENTS.md` and `CLAUDE.md`. JB applies this edit (auto mode blocks Claude from changing its own settings).
 3. `~/work/UX-Reimagined/CLAUDE.md` points to `C:\Users\LENOVO\EF-DesignSystem`, a Windows path that does not exist on this Mac.
 
