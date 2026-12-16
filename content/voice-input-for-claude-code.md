@@ -22,6 +22,8 @@ It works in the Claude Code CLI and the VS Code extension. It needs a claude.ai 
 
 ## In the Claude app
 
+In the Claude desktop app, use the microphone button in the message box: speak, then send.
+
 On iOS and Android, tap the microphone icon to the right of the message box, speak, then tap the arrow to send. It is available on every plan, including Free. Details: [Use dictation on Claude mobile](https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile).
 
 ## What changes from the old setup
