@@ -10,5 +10,5 @@ Personal notes on AI, technology, and development by Jawad Bokhari.
 - [[ai-fundamentals/index|AI Fundamentals]] — Agents, skills, hooks, sub-agents, and the harness
 - [[spec-driven-communication|Spec-Driven Communication]] — How I agree on the work with an AI agent in writing, so I can hand over longer tasks with more confidence
 - [[building-jb-agiledev|Building jb-agiledev.com]] — Notes on building the JB Agile Dev website
-- [[voice-input-for-claude-code|A Better Way to Talk to Claude Code (Mac Only)]] — Ditching Claude Code's native voice input for a free, local dictation app
+- [[voice-input-for-claude-code|Talking to Claude: Use Its Built-in Dictation]]: Claude's own dictation replaces the third-party app I used to recommend
 - [[wysiwyg-markdown-editing-in-vscode|A Readable, Editable Markdown View in VS Code]] — Repurposing the Draw.io extension's markdown editor as a default WYSIWYG view
