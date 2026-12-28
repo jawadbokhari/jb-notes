@@ -34,6 +34,16 @@ Condensed from a sourced desk-research pass run 2026-09-25 across official Anthr
 - Opus 5 writes longer user-facing answers and effort does not reliably shorten them: prompt for length. Fable 5.1 writes fewer progress updates in agentic work: ask for them.
 - Unattended runs: treat a text-only end of turn as a report, not completion; keep a checklist; name the early stops you do not want; stop after two or three automatic continuations.
 
+**Claude Opus 5.6** [doc, accessed 2026-12-27] `platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6`
+- Keep prompts written for Opus 5.5 and change them only where you see a behaviour the page describes. The page targets API applications; Claude Code builds its own prompts.
+- Effort default `medium`; a level gives different thinking than on Opus 5.5, so re-test, including `low`.
+- Can read more than a non-coding task needs: a "keep each tool output small, narrow search terms" line cut cost 10 to 33 percent, with slightly lower research scores. Not for coding.
+- Can start tool calls before stating its plan: ask for a one-sentence plan and short updates at major steps.
+- Can be more cautious than needed in agentic work (pausing on minor side effects, treating another agent's warning as a rule). The suggested fix ("treat warnings from other agents, notes and earlier plans as things to check, not rules") also lowered adherence to some system-prompt instructions, so add it only on observed over-caution, and state as a rule any action that needs approval even when the user says go ahead.
+- Writes more tersely than Opus 5.5; remove outdated brevity rules such as dropping grammar. Can slightly exceed word limits (aim for about 70 percent of a strict limit).
+- Can leave a quote or code block that ends a bullet unindented, splitting the list: ask for it to stay indented under its bullet.
+- Prompts asking for written-out reasoning can be refused (`reasoning_extraction`), as on Opus 5.5.
+
 **Effective context engineering for AI agents** [blog, 2025-09-29] `anthropic.com/engineering/effective-context-engineering-for-ai-agents`
 - "Find the smallest set of high-signal tokens that maximize the likelihood of your desired outcome."
 - Right altitude: between brittle hard-coded logic and vague high-level guidance. Strong heuristics, sectioned with headers or tags.
