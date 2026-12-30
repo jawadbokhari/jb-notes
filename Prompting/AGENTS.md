@@ -28,11 +28,5 @@ When guidance changes, update `guidelines/system-prompt-guidelines.md` first, th
 - When multiple sources cover the same technique, merge into one note and list all sources rather than duplicating.
 - Source notes carry `source_type`, `currency` (current, partly-dated, dated) and `reviewed` frontmatter. When a new source or model release contradicts a technique, move it to `techniques/retired.md` with the reason and the replacement, and update the source's currency line.
 
-## Sources logged so far
-- *Mastering Claude AI* (Ryan Dickey, Apress): epub in `~/Downloads/01_Learning & Development/`. Extracted: Ch.4 "The Art of Prompting", Ch.10 "Advanced Prompting Strategies", Appendix A (Quick Reference), Appendix C (Templates & Frameworks). See `sources/mastering-claude-ai.md`.
-- Dust Blog, "How to Write AI Agent Instructions That Actually Work" + Claude Code Agent Tutorial, "How to Build an AI Agent with Claude Code": downloaded notes in `~/Downloads/ai-agent-manuals-note.md` and `ai-agent-manuals-note-v2.md` (2026-09-23), merged into one source note. Covers persistent system-instruction design (not one-off prompting): three-layer mental model, six-part instruction anatomy, three-tier guardrail framework. See `sources/ai-agent-system-instructions.md`; carried into `guidelines/` and `templates/` (the old `templates/system-instructions.md` was split and retired 2026-09-25).
-- Claude Code Agent Tutorial, "How to Build an AI Agent with Claude Code" (second pass): downloaded note `~/Downloads/agent-autocorrect-workflow-guidelines.md` (2026-09-25), condensed into its own source note. Covers agent discernment (stop and ask, plan first, adjust mid-run) and the four-pillar Workflow File. See `sources/agent-autocorrect-and-workflow-files.md` and `templates/task-workflow.md`.
-- Vendor guidance scan (Anthropic, OpenAI, Google, AGENTS.md, Cursor, 12-Factor Agents), research sub-agent run 2026-09-25, URLs accessed that day. See `sources/vendor-guidance-2026.md`. Re-run when major models change.
-- Google, *Prompt Engineering* whitepaper (Lee Boonstra, v4, September 2024), PDF in the private vault at `JB/Learning/PromptEngineering/`. See `sources/google-prompt-engineering-whitepaper.md`.
-- *Prompt Optimization Guide* (working guide, author not recorded), captured in the vault inbox 2026-11-07. Model claims checked against Anthropic docs that day. See `sources/prompt-optimization-guide.md`.
-- Anthropic Claude 5 model, effort and thinking guidance (docs accessed 2026-11-07), added to `sources/vendor-guidance-2026.md`. Drove `techniques/retired.md` and `techniques/model-choice-and-effort.md`.
+## Sources
+One note per source in `sources/`. Add a note there when you log a new source; keep no list here.
