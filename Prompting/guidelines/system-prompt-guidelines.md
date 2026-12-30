@@ -33,20 +33,20 @@ User (me, everywhere)
             └─ Task (this run)
 ```
 
-- Files concatenate; the **nearest file wins** on style and format conflicts (Claude Code, Gemini CLI and AGENTS.md all work this way).
+- Files concatenate. The AGENTS.md convention is that the nearest file wins, but **Claude Code does not enforce it**: it loads every level together and may follow either side of a conflict. State the precedence in the user-level file ("folder files win on style and format") and remove conflicts instead of relying on order.
 - Safety, privacy and data-boundary rules set at the user level are not overridden lower down. Say so explicitly in the user-level file.
 - **One home per rule.** Put a rule at the highest level where it is always true, and nowhere else. Copies drift into different versions.
-- **Sub-agents inherit nothing from the parent conversation.** In Claude Code a sub-agent sees its own prompt, the task message and the area files, not the chat history. Write agent contracts to stand alone.
-- Instruction files are context, not enforcement. Anything that must never happen belongs in a hook, permission rule or tool guardrail as well as in prose.
+- **Sub-agents inherit nothing from the parent conversation.** In Claude Code a custom sub-agent sees its own prompt, the task message and the user and area files, not the chat history (a fork is the exception: it inherits the chat). The built-in Explore, Plan and web-fetch agents, and any agent with `omitClaudeMd: true`, do not get the user and area files either. Write agent contracts to stand alone.
+- Instruction files are context, not enforcement. Anything that must never happen belongs in a hook, permission rule or tool guardrail as well as in prose. The reverse also holds: a preference with exceptions stays in prose, not in a hook.
 
 ## 4. Core principles (all levels)
 
 1. **Write for a smart newcomer.** If a capable colleague with no context would be confused, so will the model. Assume competence; do not explain what the model already knows.
 2. **Give the reason with the rule.** One clause is enough: "No ellipses, because output is read by a text-to-speech engine." Models generalise from the reason to cases the rule did not list. Style bans (em dashes, tone, greetings) need a reason too, or they look arbitrary and get dropped.
-3. **Say what to do.** Positive instructions beat lists of prohibitions. Keep "never" for safety and irreversible actions.
+3. **Say what to do.** Positive instructions beat lists of prohibitions. Keep "never" for safety and irreversible actions, because some models (Fable 5.2) treat it as absolute. Where exceptions exist, write the condition: "ask before deleting files", not "never delete files".
 4. **Use normal emphasis.** Capitals, "CRITICAL" and "You MUST" cause current models to over-apply a rule. If everything is urgent, nothing is.
 5. **Be concrete enough to verify.** "Run the tests before committing", not "make sure it works". If you cannot tell whether a rule was followed, rewrite it. Vague wishes ("keep it brief") become a default you can check ("answer in the first sentence; about 150 words unless I ask for more"). Mark numbers you chose as estimates.
-6. **Start minimal, grow on evidence.** Add a rule when the same mistake happens twice, not for imagined cases. Budgets: user file about 30 to 80 lines, area file under 200, agent contract under 500.
+6. **Start minimal, grow on evidence.** Add a rule when the same mistake happens twice, not for imagined cases. Budgets: user file about 1,200 words (my estimate; count words, because one-line paragraphs hide length), area file under 200 lines, agent contract under 500 lines.
 7. **Rules in the file, history elsewhere.** A short reason belongs with the rule. Rationale essays, change logs and post-mortems go in a separate note. Narrative in a spec invites narrative in the output.
 8. **Structure consistently.** Markdown headings or XML tags, the same scheme throughout. When a prompt carries long material, put the material first and the instructions last.
 9. **Examples: few, varied, labelled.** Two to five, differing in content but identical in format, marked as illustrations so they are not copied literally.
@@ -56,7 +56,10 @@ User (me, everywhere)
 13. **Keep it timeless.** No point-in-time state (current members, open tickets, today's config) in standing instructions. Point to where the live data is.
 14. **Version and re-test.** Keep a short change log outside the file, and re-read the file when you switch models. Advice written to push an older model can overshoot on a newer one.
 15. **Keep model names out of prose rules.** Line-ups change within months. Put model and effort in agent frontmatter or tool settings; in prose, state the routing test instead ("delegate work where a mistake is cheap to spot"). Write every instruction so the strictest model in use can follow it, so a step can move tiers without a rewrite.
-16. **Control thinking with effort, not wording.** "Answer directly" or "think carefully" does not change how much current Claude models think; effort does. Leave such lines out and set effort where the agent or session is configured.
+16. **Control thinking with effort, not wording.** Effort sets how much current Claude models think far more reliably than lines such as "answer directly" or "think carefully". Leave such lines out and set effort where the agent or session is configured.
+17. **Load procedures on demand.** An always-loaded file holds only what every session needs. A multi-step procedure, or a rule for one kind of task, goes in a skill or a path-scoped rule. Keep its safety line in the always-loaded file, because a skill can fail to trigger.
+18. **Prune old cautions.** Warnings collect in instruction files, memory and notes, and cause needless approval requests. Delete a caution when its reason no longer holds, and list the routine steps that need no approval, because "act more freely" is too vague to follow.
+19. **Remove style rules written for older models.** Current models follow writing and formatting rules closely, so hard limits ("20 words per sentence"), dropped grammar and blanket bans on lists make output choppy or hide structure.
 
 ## 5. Contract principles (agents and area files)
 
@@ -69,7 +72,7 @@ The core lesson from my instruction-drift case study: **instruction text does no
 5. **Evidence for claims.** Every number comes with the command or source that produced it. "X will happen" needs evidence; otherwise say "I expect X because Y". Where a record and the primary source disagree, the primary source wins.
 6. **Declare scope expansion.** Anything done beyond the request is listed separately ("Also did, unasked"). This keeps useful initiative without hiding it.
 7. **Fixed report shape, with a trigger.** Skipped or failed / done / also did unasked / needs your decision, skipped steps first. Apply it only after multi-step or file-changing work, show only non-empty parts, keep "done" to one line and do not restate what the diff shows. Without a trigger and a cap, the shape fights the brevity rule.
-8. **Challenge the diagnosis.** When an agent explains its own failure, first ask whether the instruction was already in its context. Do not fix a compliance failure by adding more instruction text; add a required output or a hard control instead.
+8. **Challenge the diagnosis.** When an agent explains its own failure, first ask whether the instruction was already in its context. Do not fix a compliance failure by adding more instruction text; add a required output or a hard control instead. A rule that is still missed after a plain rewording belongs in a hook, or the file is too long.
 9. **Enforce outside the prompt where it matters.** Tool allowlists, permission rules, hooks, turn limits and guardrails do not depend on the model's attention.
 
 ## 6. Level-specific guidance
@@ -87,7 +90,7 @@ The core lesson from my instruction-drift case study: **instruction text does no
 - `AGENTS.md` is the canonical file because 30+ tools read it. Claude Code can read it natively (setting `agents-md@builtin` = `claude-md-and-agents-md`), so add no `CLAUDE.md` pointer. Add a `CLAUDE.md` only for content that is truly Claude-only, and never restate `AGENTS.md` in it. Where a tool cannot read `AGENTS.md` natively, a thin `CLAUDE.md` containing `@AGENTS.md` is the fallback.
 - **Contains:** purpose in one or two lines, where things live, the commands that matter, conventions with reasons, the act / ask first / never boundaries, required checkpoints for risky actions, and links to longer references.
 - **Reference, do not copy.** Link to specs, style guides and runbooks instead of pasting them in.
-- **Nearest file wins.** Put sub-area files only where rules genuinely differ; each rule has one home.
+- **Sub-area files only where rules genuinely differ.** Each rule has one home, and a sub-area file does not contradict the file above it (section 3).
 - Use path-scoped rules or skills for content that only matters sometimes, so the always-loaded file stays short.
 
 ### 6.3 Agent contract (agents and sub-agents)
@@ -116,10 +119,10 @@ The core lesson from my instruction-drift case study: **instruction text does no
 | Bare "NEVER X" lists | Rigid, does not generalise | "Do Y, because Z"; keep "never" for safety |
 | "Read the spec before acting" | Silently skipped | Require output that proves the spec was used |
 | Fixing a missed rule by adding more rules | Longer file, lower adherence | A required checkpoint, a hook, or deleting a conflicting rule |
-| Copying rules into every sub-folder file | Copies drift apart | One home per rule, nearest file wins |
+| Copying rules into every sub-folder file | Copies drift apart | One home per rule |
 | Current state in the instructions (members, tickets, configs) | Stale within days | Point to the live source |
 | "Let's think step by step" everywhere | Built-in reasoning makes it redundant | Ask for a plan or a checkable artefact only where you will check it |
-| "Write out your reasoning" / "think carefully before answering" | Thinking is always on in Fable 5.2 and Opus 5.5; written-reasoning requests may be declined, and thinking lines slow chat replies | Set effort; ask for outputs you can check (weaknesses, rubric result) |
+| "Write out your reasoning" / "think carefully before answering" | Thinking is always on in Fable 5.2, Opus 5.6 and Sonnet 5.6; written-reasoning requests may be declined, and thinking lines slow chat replies | Set effort; ask for outputs you can check (weaknesses, rubric result) |
 | Carrying an effort or thinking setting over to a new model | Effort names map to different amounts of thinking per model | Start at the new model's default and re-test |
 | "Always ask at most N questions" | A quota again, in the other direction | Ask on triggers |
 | "Answer directly, don't overthink" to speed up replies | Ignored at `medium` effort and above on Fable 5.2 | Lower the effort |
@@ -135,10 +138,12 @@ Use before publishing or changing a file. Tick manually.
 - [ ] Every rule is concrete enough to check
 - [ ] Rules carry a short reason; no essays, no change log inside
 - [ ] No capitals or "CRITICAL" emphasis; "never" used only for safety or irreversible actions
-- [ ] No contradictions (ask a model to list conflicts)
+- [ ] No contradictions or stale references (in Claude Code, run `/doctor prompt-audit`; elsewhere ask a model to list conflicts)
 - [ ] No point-in-time state
 - [ ] Each rule has one home; nothing duplicated from a higher level
 - [ ] Within the length budget
+- [ ] Procedures and single-task rules moved to a skill or path-scoped rule
+- [ ] Old cautions pruned; routine steps that need no approval are listed
 
 **User level**
 - [ ] Describes me and the working relationship, not an AI persona
@@ -165,6 +170,6 @@ Use before publishing or changing a file. Tick manually.
 
 ## 9. Vendor notes
 
-- **Claude.** Most responsive to the system prompt of the three; tone down emphasis written for older models. XML tags work well. Follows wording literally: say "make the change" when you want action, and ask explicitly for anything beyond the task. Claude 5 models think by default (always on for Fable 5.2 and Opus 5.5), so leave reasoning instructions out and use effort; Opus 5 runs long, so state a length. Model and effort choice: [[../techniques/model-choice-and-effort|Model Choice and Effort]]. Claude Code: `CLAUDE.md` under 200 lines, HTML comments are stripped (free notes to maintainers), sub-agents defined in `.claude/agents/*.md` with `name`, `description`, `tools`, `model`. Check Anthropic's per-model migration notes when switching models.
+- **Claude.** Most responsive to the system prompt of the three; tone down emphasis written for older models. XML tags work well. Follows wording literally: say "make the change" when you want action, and ask explicitly for anything beyond the task. Claude 5 models think by default (always on for Fable 5.2, Opus 5.6 and Sonnet 5.6), so leave reasoning instructions out and use effort. Opus 5.6 writes tersely: ask for full detail where the output is a record, and add a strict word limit only where one matters. It can also be over-cautious; add text against that only after you see it, because Anthropic's sample text lowered adherence to other instructions. Model and effort choice: [[../techniques/model-choice-and-effort|Model Choice and Effort]]. Claude Code: `CLAUDE.md` under 200 lines, HTML comments are stripped (free notes to maintainers), sub-agents defined in `.claude/agents/*.md` with `name`, `description`, `tools`, `model`. Check Anthropic's per-model migration notes when switching models.
 - **OpenAI.** Defaults toward finishing the task end to end without pausing; if you want confirmation steps, say so explicitly. Formal authority order: platform > developer > user. Agents SDK uses `instructions`, `handoff_description`, and input, output and tool guardrails. Reads `AGENTS.md` (Codex).
 - **Gemini.** "Avoid overly persuasive language." Few-shot examples by default. Context first, question last. Gemini CLI concatenates global, project and component `GEMINI.md` files and can be configured to read `AGENTS.md`.
