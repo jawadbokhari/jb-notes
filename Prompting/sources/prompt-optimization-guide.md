@@ -58,7 +58,7 @@ Seven GitHub prompt and skill collections, unvetted. Kept in [[../prompt-and-ski
 |---|---|---|
 | Start with Opus 5.5 for most workloads | "Most workloads start with Claude Opus 5.5" (`platform.claude.com/docs/en/about-claude/models/choosing-a-model`) | Confirmed |
 | Fable 5.1 when Opus at higher effort falls short | Move to Fable 5.1 "if your evals at `xhigh` or `max` effort still fall short on demanding reasoning or long-horizon agentic work" (same page) | Confirmed |
-| Fable is opt-in, not the default on any plan | Not stated on the pages checked | Unverified |
+| Fable is opt-in, not the default on any plan | "Your default model doesn't change. To use a Fable model, select it from the model picker", said for Pro plans and standard Team seats, where Fable runs on usage credits. Higher plans include it ([support article](https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers), accessed 2026-12-30) | Confirmed for Pro and standard Team seats; default on other plans not stated |
 | Start effort at the default | Default is `medium` on Opus 5.5 and Haiku 5.5, `high` on Fable 5.1, Opus 5 and Sonnet 5.5; effort level names do not mean the same thinking across models | Confirmed, with per-model defaults |
 | "Opus at high effort missed twice" as escalation trigger | Docs escalate on evals at `xhigh` or `max`, not a miss count | Author's heuristic, reasonable for chat use |
 | Over-prompting backfires on newer models | Aggressive wording ("CRITICAL: You MUST") overtriggers; soften it (`.../claude-prompting-best-practices`) | Confirmed |

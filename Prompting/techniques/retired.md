@@ -26,7 +26,7 @@ Techniques from older sources that no longer pay off on current reasoning models
 
 | Technique | Narrow case where it still applies |
 |---|---|
-| Sampling settings tables (temperature, top-K, top-P) | Direct API work only; most chat and agent tools do not expose them. Not checked against current model docs |
+| Sampling settings tables (temperature, top-K, top-P) | Direct API work on Claude Opus 4.6, Sonnet 4.6, Opus 4.5 and Haiku 4.5 without thinking. On Claude 4.7 and later, other values than the defaults return a 400 error, and API version `2026-10-21` accepts none of the three on any model. Omit them and steer with the prompt ([Anthropic docs](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#sampling-parameters), accessed 2026-12-30). Most chat and agent tools do not expose them |
 | Self-consistency (many sampled runs, majority vote) | Batch API work with a single checkable answer; in chat, two or three runs to spot disagreement is enough |
 | "Three to five examples minimum", "start with about six" | Classification and strict formats; elsewhere one or two varied examples often suffice |
 | Manual chain of thought in `<answer>` tags | Older models with thinking turned off |

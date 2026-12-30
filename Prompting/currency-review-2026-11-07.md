@@ -15,11 +15,11 @@ Adversarial review of this workspace against Anthropic's prompting docs for the 
 | `sources/mastering-claude-ai` | Chain of thought and iteration formulas dated; anatomy and pitfalls hold | Currency line added |
 | `sources/ai-agent-system-instructions`, `sources/agent-autocorrect-and-workflow-files` | "Always ask three questions" and "always plan" quotas | Currency lines point to trigger-based asking |
 | `sources/anthropic-prompt-engineering-interactive-tutorial` | Claude 3 era; relies on prefill and written reasoning | Marked dated; distillation dropped |
-| `sources/prompt-optimization-guide` | Model claims mostly confirmed; "Fable is opt-in" unverified; "never more than two questions" is a quota | Verification table added |
+| `sources/prompt-optimization-guide` | Model claims mostly confirmed; "Fable is opt-in" unverified at the time (checked 2026-12-30, see the note); "never more than two questions" is a quota | Verification table added |
 | `templates/one-off/universal` | No purpose or done-when line | Both added |
 
 ## Not changed
 
 - Other one-off templates (`business`, `writing`, `learning`, `creative`, `research`, `data-and-productivity`): structuring prompts with no retired technique found by a scan for chain-of-thought, persona and emphasis patterns. Not read line by line.
 - Standing-instruction templates: they follow the guidelines, which needed only additions.
-- Sampling-settings guidance: not checked against current model docs.
+- Sampling-settings guidance: not checked in this review. Checked 2026-12-30, result in [[techniques/retired|Retired and Downgraded Techniques]].
