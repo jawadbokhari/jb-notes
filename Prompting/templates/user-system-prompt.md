@@ -2,7 +2,7 @@
 title: "Template: User System Prompt"
 ---
 
-Standing instructions that tell any AI how to work with *me*, everywhere. Built from [[../guidelines/system-prompt-guidelines|the guidelines]], sections 4 and 6.1. Target length: 30 to 80 lines once filled.
+Standing instructions that tell any AI how to work with *me*, everywhere. Built from [[../guidelines/system-prompt-guidelines|the guidelines]], sections 4 and 6.1. Target length: about 1,200 words once filled (my estimate).
 
 **How to use:** copy the block, fill the brackets, delete sections you do not need, and delete the `<!-- -->` guidance comments (Claude Code strips them automatically, other tools do not). Paste the core into each tool; keep the tool-specific tail separate per tool.
 

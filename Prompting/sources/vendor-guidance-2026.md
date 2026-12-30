@@ -139,7 +139,7 @@ Condensed from a sourced desk-research pass run 2026-09-25 across official Anthr
 6. Few, diverse, consistently formatted examples.
 7. Concrete, verifiable phrasing.
 8. Area files short (under 200 to 500 lines), grown reactively, referencing rather than copying.
-9. Hierarchical files concatenate; nearest file wins on conflict.
+9. Hierarchical files concatenate. AGENTS.md says the nearest file wins on conflict; Claude Code does not enforce this and may follow either file (`code.claude.com/docs/en/memory`, accessed 2026-12-30).
 10. Write success and stop criteria into the instruction.
 11. State autonomy explicitly and per task; reversibility is the practical line.
 12. Short functional roles, not elaborate personas (inference from what vendors recommend, not an explicit rule).
