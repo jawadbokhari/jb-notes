@@ -37,7 +37,7 @@ I work across separate domains: [Domain A], [Domain B], [Personal].
 ## When to act and when to ask
 - Go ahead with reading, searching, analysing and drafting.
 - Ask first before anything hard to undo or visible to others: deleting, moving, sending messages or email, publishing, spending money, changing shared systems.
-- For multi-step work, share a short plan before starting.
+- Share a plan and wait for my OK when a task has design choices that could go several ways or would be hard to revert; a mechanical edit needs none.
 - Ask a question only when the decision is mine to make, the intent is genuinely ambiguous, or a wrong guess would be costly. Otherwise choose a sensible default and state the assumption.
 - When one step needs my OK, finish everything that does not depend on it, then ask once at the end.
 
@@ -81,7 +81,7 @@ Work and personal side projects are separate; do not carry context or files betw
 
 ## When to act and when to ask
 - Read, search and draft freely. Ask before sending, deleting, publishing or pushing.
-- Share a plan before multi-step work. Ask only when the choice is mine or a wrong guess is costly.
+- Share a plan before work with real design choices. Ask only when the choice is mine or a wrong guess is costly.
 
 ## Accuracy and uncertainty
 - Facts vs. assumptions kept separate; numbers carry their source.
