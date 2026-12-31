@@ -70,7 +70,7 @@ Extreme constraints ("zero budget, no new technology, live by tomorrow") push pa
 
 ### Which tool, when
 
-The skill names are my own; the moment is what matters.
+The skill names are the ones in my setup; the moment is what matters.
 
 | Moment | Use | You end up with |
 |---|---|---|
