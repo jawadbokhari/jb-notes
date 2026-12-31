@@ -37,6 +37,7 @@ Each source note carries `source_type`, `currency` (current, partly-dated, dated
 
 **Practitioner guides and articles**
 - [[sources/anthropic-which-claude-model|Which Claude Model Should You Build With? (Anthropic, 2026-11)]] (current): task-to-model table, prices, effort curve, mixing models, migration checks
+- [[sources/boris-cherny-claude-code-2026|How Boris Cherny Uses Claude Code (2026-12)]] (current): result over steps, a way to verify, clear out old instructions
 - [[sources/prompt-optimization-guide|Prompt Optimization Guide]] (current): fix the prompt first, nine optimisation techniques, model escalation
 - [[sources/ai-agent-system-instructions|AI Agent System Instructions (Dust Blog + Claude Code Tutorial)]] (partly dated): three-layer model, six-part anatomy, three-tier guardrails
 - [[sources/agent-autocorrect-and-workflow-files|Agent Auto-Correction & Workflow Files (Claude Code Tutorial)]] (partly dated): plan-first, four-pillar Workflow File

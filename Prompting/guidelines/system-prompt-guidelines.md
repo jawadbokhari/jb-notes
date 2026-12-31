@@ -4,7 +4,7 @@ title: "Guidelines: System Prompts and Agent Contracts"
 
 How to write standing instructions for AI: a personal system prompt, an area-level file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`), and a contract for an agent or sub-agent. Model-agnostic, with vendor notes at the end. Templates that apply these rules live in `templates/`.
 
-Sources: [[../sources/vendor-guidance-2026|Vendor Guidance 2026]], [[../sources/prompt-optimization-guide|Prompt Optimization Guide]], [[../sources/ai-agent-system-instructions|AI Agent System Instructions]], [[../sources/agent-autocorrect-and-workflow-files|Agent Auto-Correction & Workflow Files]], [[../sources/google-prompt-engineering-whitepaper|Google Prompt Engineering Whitepaper]], [[../sources/mastering-claude-ai|Mastering Claude AI]], and my own instruction-drift case study (private vault note, lessons summarised in section 5).
+Sources: [[../sources/vendor-guidance-2026|Vendor Guidance 2026]], [[../sources/prompt-optimization-guide|Prompt Optimization Guide]], [[../sources/ai-agent-system-instructions|AI Agent System Instructions]], [[../sources/agent-autocorrect-and-workflow-files|Agent Auto-Correction & Workflow Files]], [[../sources/boris-cherny-claude-code-2026|How Boris Cherny Uses Claude Code]], [[../sources/google-prompt-engineering-whitepaper|Google Prompt Engineering Whitepaper]], [[../sources/mastering-claude-ai|Mastering Claude AI]], and my own instruction-drift case study (private vault note, lessons summarised in section 5).
 
 ## 1. Pick the right artefact
 
@@ -60,6 +60,9 @@ User (me, everywhere)
 17. **Load procedures on demand.** An always-loaded file holds only what every session needs. A multi-step procedure, or a rule for one kind of task, goes in a skill or a path-scoped rule. Keep its safety line in the always-loaded file, because a skill can fail to trigger.
 18. **Prune old cautions.** Warnings collect in instruction files, memory and notes, and cause needless approval requests. Delete a caution when its reason no longer holds, and list the routine steps that need no approval, because "act more freely" is too vague to follow.
 19. **Remove style rules written for older models.** Current models follow writing and formatting rules closely, so hard limits ("20 words per sentence"), dropped grammar and blanket bans on lists make output choppy or hide structure.
+20. **State the result and the limits, not the method.** Give the outcome, where to look, how far to go, what is off limits and what "done" looks like, then let the model choose the steps. Prescribe steps only where order matters or the operation is fragile, because a fixed method costs more and can be worse than the one the model would pick.
+21. **Give the AI a way to check its own work.** Name the test command, reference data, browser or checklist that proves the result, at every level and not only in agent contracts. Without one, the AI can only claim it is done.
+22. **Clear out, then earn back.** When you switch models, or about every six months, test the file without its style and how-to rules and restore only those whose absence causes a repeated mistake. Keep boundaries, approval rules and facts the AI cannot infer. Before removing a hard limit, check that a hook, permission rule or CI check enforces it.
 
 ## 5. Contract principles (agents and area files)
 
@@ -144,6 +147,9 @@ Use before publishing or changing a file. Tick manually.
 - [ ] Within the length budget
 - [ ] Procedures and single-task rules moved to a skill or path-scoped rule
 - [ ] Old cautions pruned; routine steps that need no approval are listed
+- [ ] States results and limits; steps appear only where order matters or the operation is fragile
+- [ ] Names how the AI can check its own work
+- [ ] Style and how-to rules re-tested since the last model change
 
 **User level**
 - [ ] Describes me and the working relationship, not an AI persona
