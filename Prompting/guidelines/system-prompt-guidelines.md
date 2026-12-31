@@ -10,7 +10,7 @@ Sources: [[../sources/vendor-guidance-2026|Vendor Guidance 2026]], [[../sources/
 
 | You want to...                                                        | Level          | Template                                                | Lives in                                                                                              |
 | --------------------------------------------------------------------- | -------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Tell every AI how to work with *me*                                   | User           | [[../templates/user-system-prompt\|User System Prompt]] | `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`, ChatGPT custom instructions, Claude profile preferences |
+| Tell every AI how to work with *me*                                   | User           | [[../templates/user-system-prompt\|User System Prompt]] | one shared core file that each tool imports or links; tool-specific tail in `~/.claude/CLAUDE.md`, `~/.gemini/GEMINI.md`, ChatGPT custom instructions, Claude profile preferences |
 | Tell any agent how to behave inside one repo, folder, tool or account | Area           | [[../templates/area-instructions\|Area Instructions]]   | `AGENTS.md` (canonical); `CLAUDE.md` only for Claude-only content                                         |
 | Define a new agent or sub-agent with a job, tools and limits          | Agent          | [[../templates/agent-contract\|Agent Contract]]         | `.claude/agents/<name>.md`, an agent's own `AGENTS.md`, SDK `instructions`, a Gem or custom GPT       |
 | Standardise one repeatable task an existing agent runs                | Task           | [[../templates/task-workflow\|Task Workflow]]           | a workflow file, skill or command                                                                     |
@@ -43,7 +43,7 @@ User (me, everywhere)
 
 1. **Write for a smart newcomer.** If a capable colleague with no context would be confused, so will the model. Assume competence; do not explain what the model already knows.
 2. **Give the reason with the rule.** One clause is enough: "No ellipses, because output is read by a text-to-speech engine." Models generalise from the reason to cases the rule did not list. Style bans (em dashes, tone, greetings) need a reason too, or they look arbitrary and get dropped.
-3. **Say what to do.** Positive instructions beat lists of prohibitions. Keep "never" for safety and irreversible actions, because some models (Fable 5.2) treat it as absolute. Where exceptions exist, write the condition: "ask before deleting files", not "never delete files".
+3. **Say what to do.** Positive instructions beat lists of prohibitions. Keep "never" for safety and irreversible actions, because some models treat it as absolute. Where exceptions exist, write the condition: "ask before deleting files", not "never delete files".
 4. **Use normal emphasis.** Capitals, "CRITICAL" and "You MUST" cause current models to over-apply a rule. If everything is urgent, nothing is.
 5. **Be concrete enough to verify.** "Run the tests before committing", not "make sure it works". If you cannot tell whether a rule was followed, rewrite it. Vague wishes ("keep it brief") become a default you can check ("answer in the first sentence; about 150 words unless I ask for more"). Mark numbers you chose as estimates.
 6. **Start minimal, grow on evidence.** Add a rule when the same mistake happens twice, not for imagined cases. Budgets: user file about 1,500 words (my estimate; count words, because one-line paragraphs hide length), area file under 200 lines, agent contract under 500 lines.
@@ -52,7 +52,7 @@ User (me, everywhere)
 9. **Examples: few, varied, labelled.** Two to five, differing in content but identical in format, marked as illustrations so they are not copied literally.
 10. **Set autonomy by reversibility, not by task type.** Reversible, local work: proceed. Destructive, hard to undo, visible to others, or spending money: ask first. State this line explicitly; vendors disagree on the default.
 11. **Ask on triggers, not quotas.** Replace "always ask three questions" with conditions: ask when a decision is the user's to make, when intent is ambiguous, or when a wrong guess is costly. Otherwise pick a sensible default and state the assumption.
-12. **No contradictions.** Conflicting rules get resolved arbitrarily. Periodically ask a model to list conflicting or redundant lines in your file, then fix them surgically. Typical conflicts: brevity vs. completeness, autonomy vs. asking first.
+12. **No contradictions.** Check pairs that sound alike but pull apart, such as "hold your position" and "follow my call". Conflicting rules get resolved arbitrarily. Periodically ask a model to list conflicting or redundant lines in your file, then fix them surgically. Typical conflicts: brevity vs. completeness, autonomy vs. asking first.
 13. **Keep it timeless.** No point-in-time state (current members, open tickets, today's config) in standing instructions. Point to where the live data is.
 14. **Version and re-test.** Keep a short change log outside the file, and re-read the file when you switch models. Advice written to push an older model can overshoot on a newer one.
 15. **Keep model names out of prose rules.** Line-ups change within months. Put model and effort in agent frontmatter or tool settings; in prose, state the routing test instead ("delegate work where a mistake is cheap to spot"). Write every instruction so the strictest model in use can follow it, so a step can move tiers without a rewrite.
@@ -106,6 +106,7 @@ The core lesson from my instruction-drift case study: **instruction text does no
 - **Process:** number the steps only where order matters. Match the degree of freedom to how fragile the step is: heuristics for judgment, exact commands for fragile operations.
 - **Autonomy tiers** (act / ask first / never), each with its reason.
 - **Stop and escalate conditions** and **required checkpoints** (section 5).
+- **Long runs:** state the completion condition, keep the status of each part in a file, name the early stops you do not want (a summary that only announces the next step, an offer to wait), and say what to do when one step is blocked: finish the independent work, then ask once.
 - **Output contract:** return format, length budget, and the fixed report shape. A sub-agent returns a condensed summary, not a transcript.
 - **Definition of done:** the checks it runs before reporting completion.
 - **Self-sufficient:** no reliance on the parent's conversation. Pass in, or tell it how to fetch, everything it needs.
@@ -153,7 +154,8 @@ Use before publishing or changing a file. Tick manually.
 
 **User level**
 - [ ] Describes me and the working relationship, not an AI persona
-- [ ] Autonomy line stated (act vs. ask first)
+- [ ] Autonomy line stated (act vs. ask first), and what to do when only one step is blocked
+- [ ] The user's factual claims are checked before work rests on them, with the result shown in one line
 - [ ] Domain boundaries stated, marked as not overridable
 - [ ] Tool-specific notes kept in a separate section
 - [ ] Delegation rule stated as a test (cheap to spot); model names only in the tool tail
@@ -176,6 +178,6 @@ Use before publishing or changing a file. Tick manually.
 
 ## 9. Vendor notes
 
-- **Claude.** Most responsive to the system prompt of the three; tone down emphasis written for older models. XML tags work well. Follows wording literally: say "make the change" when you want action, and ask explicitly for anything beyond the task. Claude 5 models think by default (always on for Fable 5.2, Opus 5.6 and Sonnet 5.6), so leave reasoning instructions out and use effort. Opus 5.6 writes tersely: ask for full detail where the output is a record, and add a strict word limit only where one matters. It can also be over-cautious; add text against that only after you see it, because Anthropic's sample text lowered adherence to other instructions. Model and effort choice: [[../techniques/model-choice-and-effort|Model Choice and Effort]]. Claude Code: `CLAUDE.md` under 200 lines, HTML comments are stripped (free notes to maintainers), sub-agents defined in `.claude/agents/*.md` with `name`, `description`, `tools`, `model`. Check Anthropic's per-model migration notes when switching models.
+- **Claude.** Fable 5.2 treats "never" as absolute. Most responsive to the system prompt of the three; tone down emphasis written for older models. XML tags work well. Follows wording literally: say "make the change" when you want action, and ask explicitly for anything beyond the task. Claude 5 models think by default (always on for Fable 5.2, Opus 5.6 and Sonnet 5.6), so leave reasoning instructions out and use effort. Opus 5.6 writes tersely: ask for full detail where the output is a record, and add a strict word limit only where one matters. It can also be over-cautious; add text against that only after you see it, because Anthropic's sample text lowered adherence to other instructions. Model and effort choice: [[../techniques/model-choice-and-effort|Model Choice and Effort]]. Claude Code: `CLAUDE.md` under 200 lines, HTML comments are stripped (free notes to maintainers), sub-agents defined in `.claude/agents/*.md` with `name`, `description`, `tools`, `model`. Check Anthropic's per-model migration notes when switching models.
 - **OpenAI.** Defaults toward finishing the task end to end without pausing; if you want confirmation steps, say so explicitly. Formal authority order: platform > developer > user. Agents SDK uses `instructions`, `handoff_description`, and input, output and tool guardrails. Reads `AGENTS.md` (Codex).
 - **Gemini.** "Avoid overly persuasive language." Few-shot examples by default. Context first, question last. Gemini CLI concatenates global, project and component `GEMINI.md` files and can be configured to read `AGENTS.md`.
