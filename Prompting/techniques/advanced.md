@@ -68,6 +68,20 @@ Extreme constraints ("zero budget, no new technology, live by tomorrow") push pa
 | Creative block | Constraint engineering, brainstorm quota |
 | Long agent run | Completion condition, checklist, continuation rule |
 
+### Which tool, when
+
+The skill names are my own; the moment is what matters.
+
+| Moment | Use | You end up with |
+|---|---|---|
+| A new problem or request, cause unclear | Problem framing: ask why before any solution | A one-page brief: problem, success picture, scope |
+| A loose idea or decision to settle | Interview (`/grill-me`) | Result, done when, how to check, limits, open questions |
+| The goal is clear and the work is large | Goal plan (`/goal-plan`) | Approved tasks, each with its own check |
+| A one-off prompt gives weak results | [[../templates/one-off/meta-prompting\|Meta-prompting templates]] | A better prompt |
+| An instruction file is too long or vague | Tighten (`/tighten`), against [[../guidelines/system-prompt-guidelines\|the guidelines]] | A shorter file |
+
+These stay as skills or templates and not in an always-loaded file, because each serves one moment (guidelines, section 4, principle 17).
+
 ## When a technique is failing
 
 Signs: answers get longer but not better, reasoning turns circular, output ignores practical limits, the process has become more complex than the problem. Recover: go back to a plain, well-specified prompt; verify key claims independently; get domain input; test small before rollout. Some problems are not prompt-shaped. (Mastering Claude AI Ch.10)
